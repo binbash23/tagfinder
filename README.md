@@ -1,6 +1,6 @@
 # UGREEN FineTrack G – Local BLE Tracking (Google Find Hub)
 
-This project contains the Python script `track_ugreen_google.py` to locate UGREEN tags supporting Google's **Find Hub** (formerly Find My Device, e.g., FineTrack G, FineTrack Slim G, or FineTrack Duo) locally over Bluetooth Low Energy (BLE) using signal strength (RSSI).
+This project contains the Python script `tagfinder.py` to locate UGREEN tags supporting Google's **Find Hub** (formerly Find My Device, e.g., FineTrack G, FineTrack Slim G, or FineTrack Duo) locally over Bluetooth Low Energy (BLE) using signal strength (RSSI).
 
 ## Requirements
 
@@ -16,11 +16,11 @@ pip install bleak
 
 ## Usage
 
-1. Save the script as `track_ugreen_google.py`.
+1. Download `tagfinder.py`
 2. Start scanning in your terminal:
 
 ```bash
-python track_ugreen_google.py
+python tagfinder.py
 ```
 
 3. Stop scanning at any time with `Ctrl+C`.
@@ -44,4 +44,4 @@ python track_ugreen_google.py
 - **Address and EID Rotation:** Both the Bluetooth MAC address and the 20-byte EID rotate every **1024 seconds** (about 17 minutes) by default. Within that window, the EID stays constant.
 - **Local Range Only:** The script only receives direct BLE advertisements within radio range.
 - **Worldwide Location Lookup:** Google does not provide an official Python API for Find Hub. Community projects such as `GoogleFindMyTools` fetch and locally decrypt stored location data from your Google account (requiring a Google login and the keys from your Android setup).
-- **Apple Find My Variant:** Older or Apple-only Find My models broadcast manufacturer data under Apple Company ID `0x004C` (frame byte `0x12`) instead of `0xFEAA` service data and are not detected by `track_ugreen_google.py`.
+- **Apple Find My Variant:** Older or Apple-only Find My models broadcast manufacturer data under Apple Company ID `0x004C` (frame byte `0x12`) instead of `0xFEAA` service data and are not detected by `tagfinder.py`.
