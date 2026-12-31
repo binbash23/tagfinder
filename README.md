@@ -1,23 +1,23 @@
 # UGREEN FineTrack G – Local BLE Tracking (Google Find Hub)
 
-This project contains the Python script `tagfinder.py` to locate UGREEN tags supporting Google's **Find Hub** (formerly Find My Device, e.g., FineTrack G, FineTrack Slim G, or FineTrack Duo) locally over Bluetooth Low Energy (BLE) using signal strength (RSSI).
+This project contains the Python script `tagfinder.py` to locate UGREEN tags supporting Google's **Find Hub** (formerly Find My Device, e.g., FineTrack G, FineTrack Slim G, or FineTrack Duo) locally over Bluetooth Low Energy (BLE) with a live terminal dashboard.
 
 ## Requirements
 
 - Python 3.8 or newer
 - Bluetooth adapter (on Linux with an active BlueZ service)
-- `bleak` package
+- `bleak` and `rich` packages
 
 ## Installation
 
 ```bash
-pip install bleak
+pip install bleak rich
 ```
 
 ## Usage
 
-1. Download `tagfinder.py`
-2. Start scanning in your terminal:
+1. Save the script as `tagfinder.py`.
+2. Start the live radar in your terminal:
 
 ```bash
 python tagfinder.py
@@ -27,17 +27,18 @@ python tagfinder.py
 
 ## How It Works
 
-- **Service UUID:** The script filters specifically for Bluetooth service data under the 128-bit UUID `0000feaa-0000-1000-8000-00805f9b34fb` (`0xFEAA`).
-- **Frame Types:** It evaluates Google FMDN frames starting with byte `0x40` or `0x41` (UT byte off or on).
-- **Identifier (EID):** The frame byte is followed by 20 bytes of the rotating *Ephemeral Identifier* (`payload[1:21]`), printing the first 12 hex characters.
-- **Distance Estimate (RSSI):**
+- **Service UUID:** Filters specifically for Bluetooth service data under the 128-bit UUID `0000feaa-0000-1000-8000-00805f9b34fb` (`0xFEAA`).
+- **Frame Types:** Evaluates Google FMDN frames starting with byte `0x40` or `0x41` (UT byte off or on).
+- **Identifier (EID):** Reads the 20-byte rotating *Ephemeral Identifier* (`payload[1:21]`) following the frame byte and displays the first 12 hex characters.
+- **Live Dashboard:** Uses `rich` in full-screen mode (`refresh_per_second=4`) to sort active tags by proximity, smooth RSSI across the last 6 samples (`deque(maxlen=6)`), render a colored signal bar (`-100` to `-40 dBm`), show a movement trend (`↗ closer`, `↘ farther`, `→ steady`), and drop tags after 30 seconds without a signal.
+- **Distance Estimate (Smoothed RSSI):**
 
 | RSSI Range | Estimated Distance |
 | --- | --- |
-| `>= -55 dBm` | Very close (< 1 meter) |
-| `-56` to `-70 dBm` | Nearby (1 - 3 meters) |
-| `-71` to `-85 dBm` | Same room / area (3 - 10 meters) |
-| `< -85 dBm` | Far away (> 10 meters) |
+| `>= -55 dBm` | Very close (< 1 m) |
+| `-56` to `-70 dBm` | Nearby (1–3 m) |
+| `-71` to `-85 dBm` | Same room (3–10 m) |
+| `< -85 dBm` | Far away (> 10 m) |
 
 ## Limitations & Notes
 
